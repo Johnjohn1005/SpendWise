@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SpendWise Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="app-locked">
+    <section class="auth-shell" id="authShell">
+      <div class="auth-background"></div>
+      <div class="auth-container">
+        <div class="auth-brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" role="presentation">
+              <path d="M7 7.5h9a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V9.5a2 2 0 0 1 2-2Z" />
+              <path d="M7 7.5V6.8A1.8 1.8 0 0 1 8.8 5h6.4" />
+              <path d="M14 12h5v3h-5a1.5 1.5 0 0 1 0-3Z" />
+              <circle cx="15.7" cy="13.5" r="0.7" />
+            </svg>
+          </div>
+          <div>
+            <p class="brand-title">SpendWise</p>
+            <p class="brand-subtitle">A playful budgeting garden for your money</p>
+          </div>
+        </div>
+
+        <div class="auth-slider-container" id="authSliderContainer">
+          <div class="auth-slider-track">
+            <section class="auth-slide auth-slide-login">
+              <div class="auth-side auth-hero">
+                <p class="auth-hero-label">Bunny Budget Garden</p>
+                <h1>Hop into a brighter way to manage your money.</h1>
+                <p class="auth-hero-copy">Track spending, grow income, and chase savings goals with a dashboard that feels fun to open.</p>
+                <div class="auth-hero-points">
+                  <div class="auth-hero-point">
+                    <strong>Monthly carrot trail</strong>
+                    <span>Review balance, expenses, and income trends quickly.</span>
+                  </div>
+                  <div class="auth-hero-point">
+                    <strong>Cozy profile burrow</strong>
+                    <span>Keep your account details and budgeting workspace connected.</span>
+                  </div>
+                </div>
+                <div class="auth-side-switch">
+                  <p class="auth-side-switch-copy">New here? Create your bunny budget account first.</p>
+                  <button class="auth-side-switch-btn" id="loginModeToggle" type="button">Register</button>
+                </div>
+              </div>
+
+              <div class="auth-side auth-form-card auth-form-card-login">
+                <form class="auth-form" id="loginForm">
+                  <div class="auth-form-copy">
+                    <h2>Welcome back</h2>
+                    <p>Sign in and keep your budget trail moving.</p>
+                  </div>
+                  <label class="auth-field">
+                    <span>Email Address</span>
+                    <input id="loginEmail" type="email" placeholder="Enter your email address" required />
+                  </label>
+                  <label class="auth-field">
+                    <span>Password</span>
+                    <div class="password-field">
+                      <input id="loginPassword" type="password" placeholder="Enter your password" required />
+                      <button class="password-toggle" type="button" data-target="loginPassword" aria-label="Show password">👁</button>
+                    </div>
+                  </label>
+                  <p class="auth-message" id="loginMessage"></p>
+                  <button class="auth-submit" type="submit">Sign In</button>
+                </form>
+              </div>
+            </section>
+
+            <section class="auth-slide auth-slide-register">
+              <div class="auth-side auth-form-card auth-form-card-register">
+                <form class="auth-form" id="registerForm">
+                  <div class="auth-form-copy">
+                    <h2>Create account</h2>
+                    <p>Register to start your bunny budgeting workspace.</p>
+                  </div>
+                  <label class="auth-field">
+                    <span>Full Name</span>
+                    <input id="registerName" type="text" placeholder="Enter your full name" required />
+                  </label>
+                  <label class="auth-field">
+                    <span>Email Address</span>
+                    <input id="registerEmail" type="email" placeholder="Enter your email address" required />
+                  </label>
+                  <label class="auth-field">
+                    <span>Password</span>
+                    <div class="password-field">
+                      <input id="registerPassword" type="password" placeholder="Create a password" required />
+                      <button class="password-toggle" type="button" data-target="registerPassword" aria-label="Show password">👁</button>
+                    </div>
+                  </label>
+                  <label class="auth-field">
+                    <span>Account Type</span>
+                    <select id="registerRole" required>
+                      <option value="" selected disabled>Select account type</option>
+                      <option value="student">Student</option>
+                      <option value="teacher">Teacher</option>
+                      <option value="regular">Regular User</option>
+                    </select>
+                  </label>
+                  <label class="auth-field">
+                    <span>Gender</span>
+                    <select id="registerGender" required>
+                      <option value="" selected disabled>Select gender</option>
+                      <option value="Female">Female</option>
+                      <option value="Male">Male</option>
+                    </select>
+                  </label>
+                  <label class="auth-field">
+                    <span>Birthday</span>
+                    <input id="registerBirthday" type="date" required />
+                  </label>
+                  <p class="auth-message" id="registerMessage"></p>
+                  <button class="auth-submit" type="submit">Create Account</button>
+                </form>
+              </div>
+
+              <div class="auth-side auth-hero">
+                <p class="auth-hero-label">Secure Sign In</p>
+                <h1>Return to your money garden in one step.</h1>
+                <p class="auth-hero-copy">Use your account to access your profile, plans, goals, and financial overview.</p>
+                <div class="auth-hero-points">
+                  <div class="auth-hero-point">
+                    <strong>Personal budget den</strong>
+                    <span>Student, teacher, or regular user details stay attached to your profile.</span>
+                  </div>
+                  <div class="auth-hero-point">
+                    <strong>Quick verification</strong>
+                    <span>Register first, then sign in to confirm your account details are saved correctly.</span>
+                  </div>
+                </div>
+                <div class="auth-side-switch">
+                  <p class="auth-side-switch-copy">Already have an account? Sign in here.</p>
+                  <button class="auth-side-switch-btn" id="registerModeToggle" type="button">Log In</button>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="app-shell">
+      <header class="dashboard-header">
+        <div class="bunny-mascot header-bunny" aria-hidden="true">
+          <span class="bunny-ear bunny-ear-left"></span>
+          <span class="bunny-ear bunny-ear-right"></span>
+          <span class="bunny-face">
+            <span class="bunny-eye bunny-eye-left"></span>
+            <span class="bunny-eye bunny-eye-right"></span>
+            <span class="bunny-cheek bunny-cheek-left"></span>
+            <span class="bunny-cheek bunny-cheek-right"></span>
+            <span class="bunny-nose"></span>
+          </span>
+        </div>
+        <div class="brand-row">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" role="presentation">
+              <path d="M7 7.5h9a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V9.5a2 2 0 0 1 2-2Z" />
+              <path d="M7 7.5V6.8A1.8 1.8 0 0 1 8.8 5h6.4" />
+              <path d="M14 12h5v3h-5a1.5 1.5 0 0 1 0-3Z" />
+              <circle cx="15.7" cy="13.5" r="0.7" />
+            </svg>
+          </div>
+          <div>
+            <p class="brand-title">SpendWise</p>
+            <p class="brand-subtitle">Smart budgeting made cute</p>
+          </div>
+        </div>
+        <div class="user-status">
+          <button class="user-status-trigger" id="userStatusTrigger" type="button" aria-expanded="false">
+            <span class="user-status-avatar" id="userStatusAvatar" aria-hidden="true">SA</span>
+            <span class="user-status-copy">
+              <strong>Welcome back!</strong>
+              <span id="userStatusName">Sofia Anderson</span>
+            </span>
+            <span class="user-status-caret" aria-hidden="true">&#9662;</span>
+          </button>
+          <div class="user-status-panel hidden" id="userStatusPanel">
+            <div class="bunny-mascot panel-bunny" aria-hidden="true">
+              <span class="bunny-ear bunny-ear-left"></span>
+              <span class="bunny-ear bunny-ear-right"></span>
+              <span class="bunny-face">
+                <span class="bunny-eye bunny-eye-left"></span>
+                <span class="bunny-eye bunny-eye-right"></span>
+                <span class="bunny-cheek bunny-cheek-left"></span>
+                <span class="bunny-cheek bunny-cheek-right"></span>
+                <span class="bunny-nose"></span>
+              </span>
+            </div>
+            <div class="user-profile-head">
+              <div class="user-avatar" id="userProfileAvatar">SA</div>
+              <div>
+                <p class="user-profile-name" id="userProfileName">Sofia Anderson</p>
+                <p class="user-profile-role" id="userProfileRole">Student Account</p>
+              </div>
+            </div>
+            <div class="user-profile-grid">
+              <div class="user-profile-item">
+                <span>Email</span>
+                <strong id="userProfileEmail">sofia@spendwise.app</strong>
+              </div>
+              <div class="user-profile-item">
+                <span>Plan</span>
+                <strong id="userProfilePlan">Premium Student</strong>
+              </div>
+              <div class="user-profile-item">
+                <span>Member Since</span>
+                <strong id="userProfileMemberSince">Jan 2026</strong>
+              </div>
+              <div class="user-profile-item">
+                <span>Birthday</span>
+                <strong id="userProfileBirthday">May 14, 2005</strong>
+              </div>
+              <div class="user-profile-item">
+                <span>Gender</span>
+                <strong id="userProfileGender">Female</strong>
+              </div>
+            </div>
+            <div class="theme-setting">
+              <div>
+                <span>Appearance</span>
+                <strong id="themeSettingLabel">Light Mode</strong>
+              </div>
+              <div class="theme-toggle-group" role="group" aria-label="Choose app theme">
+                <button class="theme-toggle-btn active" id="lightThemeButton" type="button" data-theme="light">Light</button>
+                <button class="theme-toggle-btn" id="darkThemeButton" type="button" data-theme="dark">Dark</button>
+              </div>
+            </div>
+            <button class="user-logout-btn" id="logoutButton" type="button">Log Out</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard-body">
+        <section id="homePage" class="page-section active">
+          <div class="top-cards">
+            <article class="stat-card pink-card">
+              <div class="card-label">Monthly Expenses</div>
+              <div class="card-value" id="monthlyExpensesValue">$2,619</div>
+              <div class="card-caption" id="monthlyExpensesCaption">- $1,068 from last month</div>
+              <div class="card-icon">↘</div>
+            </article>
+            <article class="stat-card green-card">
+              <div class="card-label">Monthly Income</div>
+              <div class="card-value" id="monthlyIncomeValue">$2,494</div>
+              <div class="card-caption" id="monthlyIncomeCaption">Savings rate -5.0%</div>
+              <div class="card-icon">↗</div>
+            </article>
+          </div>
+
+          <section class="current-balance-card panel-card">
+            <div class="balance-row">
+              <div>
+                <p class="small-label">Current Balance</p>
+                <div class="balance-value" id="currentBalanceValue">$-125 <span class="balance-state" id="currentBalanceState">Available</span></div>
+              </div>
+              <button class="icon-btn">⚙</button>
+            </div>
+            <div class="balance-note">
+              <span>💡</span>
+              <p id="currentBalanceNote">Great job! You’re on track to save $125 this month!</p>
+            </div>
+          </section>
+
+          <section class="breakdown-card panel-card">
+            <div class="section-header">
+              <div>
+                <p class="small-label">Expense Breakdown</p>
+                <h2>Overview</h2>
+              </div>
+            </div>
+            <div class="breakdown-grid">
+              <div class="chart-panel">
+                <canvas id="expenseChart" width="280" height="280" aria-label="Expense donut chart"></canvas>
+                <div class="donut-label">$2619<br /><span>Total</span></div>
+              </div>
+              <div class="breakdown-bars" id="expenseBars">
+                <article class="breakdown-item">
+                  <div class="bar-top">
+                    <div class="bar-meta">
+                      <span class="bar-avatar food">☕</span>
+                      <div>
+                        <p class="bar-title">Food</p>
+                        <p class="bar-subtitle">$854</p>
+                      </div>
+                    </div>
+                    <span class="bar-percent">32.6%</span>
+                  </div>
+                  <div class="bar-progress">
+                    <span class="bar-progress-fill fill-food animate-fill" data-width="32.6%"></span>
+                  </div>
+                </article>
+                <article class="breakdown-item">
+                  <div class="bar-top">
+                    <div class="bar-meta">
+                      <span class="bar-avatar shopping">🛍️</span>
+                      <div>
+                        <p class="bar-title">Shopping</p>
+                        <p class="bar-subtitle">$653</p>
+                      </div>
+                    </div>
+                    <span class="bar-percent">24.9%</span>
+                  </div>
+                  <div class="bar-progress">
+                    <span class="bar-progress-fill fill-shopping animate-fill" data-width="24.9%"></span>
+                  </div>
+                </article>
+                <article class="breakdown-item">
+                  <div class="bar-top">
+                    <div class="bar-meta">
+                      <span class="bar-avatar bills">🏠</span>
+                      <div>
+                        <p class="bar-title">Bills</p>
+                        <p class="bar-subtitle">$691</p>
+                      </div>
+                    </div>
+                    <span class="bar-percent">26.4%</span>
+                  </div>
+                  <div class="bar-progress">
+                    <span class="bar-progress-fill fill-bills animate-fill" data-width="26.4%"></span>
+                  </div>
+                </article>
+                <article class="breakdown-item">
+                  <div class="bar-top">
+                    <div class="bar-meta">
+                      <span class="bar-avatar transport">🚗</span>
+                      <div>
+                        <p class="bar-title">Transport</p>
+                        <p class="bar-subtitle">$421</p>
+                      </div>
+                    </div>
+                    <span class="bar-percent">16.1%</span>
+                  </div>
+                  <div class="bar-progress">
+                    <span class="bar-progress-fill fill-transport animate-fill" data-width="16.1%"></span>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section class="income-card panel-card">
+            <div class="section-header">
+              <div>
+                <p class="small-label">Income Sources</p>
+                <h2>Where it comes from</h2>
+              </div>
+            </div>
+            <div class="income-grid">
+              <div class="chart-panel small">
+                <canvas id="incomeChart" width="280" height="280" aria-label="Income donut chart"></canvas>
+                <div class="donut-label">$2494<br /><span>Total</span></div>
+              </div>
+              <div class="breakdown-bars" id="incomeBars">
+                <article class="income-item">
+                  <div class="income-label">
+                    <div class="income-meta">
+                      <span class="income-avatar salary">❤</span>
+                      <div>
+                        <p class="bar-title">Salary</p>
+                        <p class="bar-subtitle">$1800</p>
+                      </div>
+                    </div>
+                    <span class="bar-percent">72.2%</span>
+                  </div>
+                  <div class="income-line">
+                    <span class="income-fill fill-salary animate-fill" data-width="72.2%"></span>
+                  </div>
+                </article>
+                <article class="income-item">
+                  <div class="income-label">
+                    <div class="income-meta">
+                      <span class="income-avatar freelance">❤</span>
+                      <div>
+                        <p class="bar-title">Freelance</p>
+                        <p class="bar-subtitle">$400</p>
+                      </div>
+                    </div>
+                    <span class="bar-percent">16.0%</span>
+                  </div>
+                  <div class="income-line">
+                    <span class="income-fill fill-freelance animate-fill" data-width="16.0%"></span>
+                  </div>
+                </article>
+                <article class="income-item">
+                  <div class="income-label">
+                    <div class="income-meta">
+                      <span class="income-avatar bonus">❤</span>
+                      <div>
+                        <p class="bar-title">Bonus</p>
+                        <p class="bar-subtitle">$294</p>
+                      </div>
+                    </div>
+                    <span class="bar-percent">11.8%</span>
+                  </div>
+                  <div class="income-line">
+                    <span class="income-fill fill-bonus animate-fill" data-width="11.8%"></span>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section id="expensesPage" class="page-section">
+          <section class="page-head">
+            <div>
+              <p class="brand-title">Track Expenses</p>
+              <p class="page-subtitle">Follow every peso on the spending trail</p>
+            </div>
+          </section>
+
+          <section class="transactions-card panel-card">
+            <div class="section-header">
+              <div>
+                <p class="small-label">Recent Transactions</p>
+                <h2>Latest activity</h2>
+              </div>
+            </div>
+
+            <div class="transactions-list">
+              <article class="transaction-item">
+                <div class="transaction-icon" style="background: rgba(255, 127, 166, 0.14); color: #ff7fa6;">🛒</div>
+                <div class="transaction-content">
+                  <p class="transaction-title">Grocery shopping</p>
+                  <p class="transaction-meta">Food · 2026-04-22</p>
+                </div>
+                <div class="transaction-amount">$45.50</div>
+              </article>
+              <article class="transaction-item">
+                <div class="transaction-icon" style="background: rgba(56, 189, 248, 0.14); color: #38bdf8;">🚕</div>
+                <div class="transaction-content">
+                  <p class="transaction-title">Uber to campus</p>
+                  <p class="transaction-meta">Transport · 2026-04-22</p>
+                </div>
+                <div class="transaction-amount">$12.00</div>
+              </article>
+              <article class="transaction-item">
+                <div class="transaction-icon" style="background: rgba(255, 146, 182, 0.14); color: #d946ef;">🍽️</div>
+                <div class="transaction-content">
+                  <p class="transaction-title">Dinner with friends</p>
+                  <p class="transaction-meta">Dining · 2026-04-21</p>
+                </div>
+                <div class="transaction-amount">$28.75</div>
+              </article>
+              <article class="transaction-item">
+                <div class="transaction-icon" style="background: rgba(167, 139, 250, 0.14); color: #8b5cf6;">📚</div>
+                <div class="transaction-content">
+                  <p class="transaction-title">New textbooks</p>
+                  <p class="transaction-meta">Shopping · 2026-04-20</p>
+                </div>
+                <div class="transaction-amount">$89.99</div>
+              </article>
+              <article class="transaction-item">
+                <div class="transaction-icon" style="background: rgba(34, 197, 94, 0.14); color: #22c55e;">🎬</div>
+                <div class="transaction-content">
+                  <p class="transaction-title">Movie tickets</p>
+                  <p class="transaction-meta">Entertainment · 2026-04-20</p>
+                </div>
+                <div class="transaction-amount">$15.00</div>
+              </article>
+            </div>
+          </section>
+
+          <section class="weekly-card panel-card">
+            <div class="section-header">
+              <div>
+                <p class="small-label">This Week's Spending</p>
+                <h2>$191.24 <span class="budget-text">of $300 budget</span></h2>
+              </div>
+              <div class="weekly-settings">
+                <button class="weekly-settings-btn" id="weeklySettingsToggle" type="button" aria-label="Edit weekly budget" aria-expanded="false">
+                  <svg viewBox="0 0 24 24" role="presentation">
+                    <path d="M12 8.8A3.2 3.2 0 1 1 8.8 12 3.2 3.2 0 0 1 12 8.8Z" />
+                    <path d="M4.7 13.3v-2.6l2-.7a5.6 5.6 0 0 1 .5-1.2l-.9-2 1.8-1.8 2 .9c.4-.2.8-.4 1.2-.5l.7-2h2.6l.7 2c.4.1.8.3 1.2.5l2-.9 1.8 1.8-.9 2c.2.4.4.8.5 1.2l2 .7v2.6l-2 .7a5.6 5.6 0 0 1-.5 1.2l.9 2-1.8 1.8-2-.9c-.4.2-.8.4-1.2.5l-.7 2h-2.6l-.7-2a5.6 5.6 0 0 1-1.2-.5l-2 .9-1.8-1.8.9-2a5.6 5.6 0 0 1-.5-1.2Z" />
+                  </svg>
+                </button>
+                <div class="weekly-settings-panel hidden" id="weeklySettingsPanel">
+                  <label class="weekly-input-group">
+                    <span>Weekly budget</span>
+                    <input id="weeklyBudgetInput" type="number" min="0" step="1" value="300" />
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill animate-fill" data-width="64%"></div>
+            </div>
+            <p class="status-note">You have $108.76 left this week!</p>
+          </section>
+        </section>
+
+        <section id="addPage" class="page-section">
+          <section class="page-head">
+            <div>
+              <p class="brand-title">Quick Add</p>
+              <p class="page-subtitle">Add expenses, income, and goals in a few hops</p>
+            </div>
+          </section>
+
+          <section class="add-action-list panel-card">
+            <article class="action-card red-card" data-action="expense">
+              <div>
+                <p class="card-label">Add Expense</p>
+                <h2>Track your spending</h2>
+                <p class="card-caption">8 categories available</p>
+              </div>
+              <div class="action-icon">↘</div>
+            </article>
+            <article class="action-card green-card" data-action="income">
+              <div>
+                <p class="card-label">Add Income</p>
+                <h2>Record your earnings</h2>
+                <p class="card-caption">6 income sources</p>
+              </div>
+              <div class="action-icon">↗</div>
+            </article>
+            <article class="action-card purple-card" data-action="goal">
+              <div>
+                <p class="card-label">Create Goal</p>
+                <h2>Set savings targets</h2>
+                <p class="card-caption">Build your future</p>
+              </div>
+              <div class="action-icon">🎯</div>
+            </article>
+          </section>
+
+          <section class="summary-counters panel-card">
+            <div class="summary-counter">
+              <div class="summary-icon">↘</div>
+              <div>
+                <p class="card-label">This Month</p>
+                <p class="stat-number">23</p>
+                <span>Expenses</span>
+              </div>
+            </div>
+            <div class="summary-counter">
+              <div class="summary-icon green">↗</div>
+              <div>
+                <p class="card-label">This Month</p>
+                <p class="stat-number">3</p>
+                <span>Income</span>
+              </div>
+            </div>
+            <div class="summary-counter">
+              <div class="summary-icon purple">🎯</div>
+              <div>
+                <p class="card-label">This Month</p>
+                <p class="stat-number">4</p>
+                <span>Goals</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="tip-card yellow-card panel-card">
+            <div class="tip-content quick-tip-content">
+              <div class="quick-tip-icon" aria-hidden="true">✧</div>
+              <div class="quick-tip-copy">
+                <h2>Bunny Tip!</h2>
+                <p class="tip-text">Record expenses right away so your budget trail stays clear and easy to follow.</p>
+              </div>
+            </div>
+          </section>
+
+          <div id="addModalOverlay" class="modal-overlay hidden">
+            <div class="modal-card">
+              <div class="modal-header">
+                <div>
+                  <p class="brand-title modal-title" id="modalTitle">Add Expense</p>
+                  <p class="page-subtitle modal-subtitle" id="modalSubtitle">Select a category and enter amount</p>
+                </div>
+                <button class="modal-close" id="closeModal">×</button>
+              </div>
+              <div class="modal-body">
+                <section id="expenseModal" class="modal-panel hidden">
+                  <div class="section-header">
+                    <p class="small-label">Select Category</p>
+                  </div>
+                  <div class="modal-grid expense-category-grid">
+                    <button type="button" class="modal-option-chip expense-category-chip active food-chip" data-group="expense" data-value="Food">
+                      <span class="expense-chip-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" role="presentation">
+                          <path d="M8 5v6M11 5v6M14 5v6M6 11h10a3 3 0 0 1 3 3v1a4 4 0 0 1-4 4H9a3 3 0 0 1-3-3V11Z" />
+                        </svg>
+                      </span>
+                      <span class="expense-chip-label">Food</span>
+                    </button>
+                    <button type="button" class="modal-option-chip expense-category-chip shopping-chip" data-group="expense" data-value="Shopping">
+                      <span class="expense-chip-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" role="presentation">
+                          <path d="M7 8h10l-1 10H8L7 8Z" />
+                          <path d="M9 8V7a3 3 0 0 1 6 0v1" />
+                        </svg>
+                      </span>
+                      <span class="expense-chip-label">Shopping</span>
+                    </button>
+                    <button type="button" class="modal-option-chip expense-category-chip bills-chip" data-group="expense" data-value="Bills">
+                      <span class="expense-chip-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" role="presentation">
+                          <path d="M7 5h10v14l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5V5Z" />
+                        </svg>
+                      </span>
+                      <span class="expense-chip-label">Bills</span>
+                    </button>
+                    <button type="button" class="modal-option-chip expense-category-chip transport-chip" data-group="expense" data-value="Transport">
+                      <span class="expense-chip-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" role="presentation">
+                          <path d="M7 14h10l2-4-3-2H8L5 10l2 4Z" />
+                          <path d="M8 14l-1 3M16 14l1 3M9 17h6" />
+                        </svg>
+                      </span>
+                      <span class="expense-chip-label">Transport</span>
+                    </button>
+                    <button type="button" class="modal-option-chip expense-category-chip dining-chip" data-group="expense" data-value="Dining">
+                      <span class="expense-chip-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" role="presentation">
+                          <path d="M7 4v8M10 4v8M8.5 12v8M16 4v18M13 4c0 4 1.2 6 3 6" />
+                        </svg>
+                      </span>
+                      <span class="expense-chip-label">Dining</span>
+                    </button>
+                    <button type="button" class="modal-option-chip expense-category-chip entertainment-chip" data-group="expense" data-value="Entertainment">
+                      <span class="expense-chip-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" role="presentation">
+                          <path d="M7 8h10a2 2 0 0 1 2 2v6l-4-2-3 2-3-2-4 2v-6a2 2 0 0 1 2-2Z" />
+                        </svg>
+                      </span>
+                      <span class="expense-chip-label">Entertainment</span>
+                    </button>
+                    <button type="button" class="modal-option-chip expense-category-chip education-chip" data-group="expense" data-value="Education">
+                      <span class="expense-chip-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" role="presentation">
+                          <path d="M5 7 12 4l7 3-7 3-7-3Z" />
+                          <path d="M7 9v5c0 1.7 2.2 3 5 3s5-1.3 5-3V9" />
+                        </svg>
+                      </span>
+                      <span class="expense-chip-label">Education</span>
+                    </button>
+                    <button type="button" class="modal-option-chip expense-category-chip fitness-chip" data-group="expense" data-value="Fitness">
+                      <span class="expense-chip-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" role="presentation">
+                          <path d="M7 9 5 7m12 10-2-2M9 7l6 6M8 12l4-4m4 8 4-4" />
+                        </svg>
+                      </span>
+                      <span class="expense-chip-label">Fitness</span>
+                    </button>
+                  </div>
+                  <div class="modal-amount-box expense-amount-box">
+                    <div class="modal-amount-label">Amount</div>
+                    <div class="modal-amount">₱0</div>
+                  </div>
+                  <div class="calc-grid expense-calc-grid">
+                    <button type="button" class="calc-key" data-value="1">1</button>
+                    <button type="button" class="calc-key" data-value="2">2</button>
+                    <button type="button" class="calc-key" data-value="3">3</button>
+                    <button type="button" class="calc-key" data-value="4">4</button>
+                    <button type="button" class="calc-key" data-value="5">5</button>
+                    <button type="button" class="calc-key" data-value="6">6</button>
+                    <button type="button" class="calc-key" data-value="7">7</button>
+                    <button type="button" class="calc-key" data-value="8">8</button>
+                    <button type="button" class="calc-key" data-value="9">9</button>
+                    <button type="button" class="calc-key action" data-action="clear">C</button>
+                    <button type="button" class="calc-key" data-value="0">0</button>
+                    <button type="button" class="calc-key" data-value=".">.</button>
+                  </div>
+                  <button class="modal-submit expense-btn">Add Expense</button>
+                </section>
+
+                <section id="incomeModal" class="modal-panel hidden">
+                  <div class="section-header">
+                    <p class="small-label">Select Source</p>
+                  </div>
+                  <div class="modal-grid income-source-grid">
+                    <button type="button" class="modal-option-chip income-source-chip active salary-chip" data-group="income" data-value="Salary">
+                      <span class="income-chip-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" role="presentation">
+                          <path d="M6 8h12v10H6z" />
+                          <path d="M9 8V6a3 3 0 0 1 6 0v2M12 11v4" />
+                        </svg>
+                      </span>
+                      <span class="income-chip-label">Salary</span>
+                    </button>
+                    <button type="button" class="modal-option-chip income-source-chip freelance-chip" data-group="income" data-value="Freelance">
+                      <span class="income-chip-icon" aria-hidden="true">$</span>
+                      <span class="income-chip-label">Freelance</span>
+                    </button>
+                    <button type="button" class="modal-option-chip income-source-chip bonus-chip" data-group="income" data-value="Bonus">
+                      <span class="income-chip-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" role="presentation">
+                          <path d="M12 8v10M7 10V8h10v2M8 8l-2-3M16 8l2-3" />
+                        </svg>
+                      </span>
+                      <span class="income-chip-label">Bonus</span>
+                    </button>
+                    <button type="button" class="modal-option-chip income-source-chip investment-chip" data-group="income" data-value="Investment">
+                      <span class="income-chip-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" role="presentation">
+                          <path d="M7 15 11 11l3 3 4-5" />
+                          <path d="M14 9h4v4" />
+                        </svg>
+                      </span>
+                      <span class="income-chip-label">Investment</span>
+                    </button>
+                    <button type="button" class="modal-option-chip income-source-chip allowance-chip" data-group="income" data-value="Allowance">
+                      <span class="income-chip-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" role="presentation">
+                          <path d="M7 7h10v10H7z" />
+                          <path d="M9 10h6M9 13h4" />
+                        </svg>
+                      </span>
+                      <span class="income-chip-label">Allowance</span>
+                    </button>
+                    <button type="button" class="modal-option-chip income-source-chip other-chip" data-group="income" data-value="Other">
+                      <span class="income-chip-icon" aria-hidden="true">$</span>
+                      <span class="income-chip-label">Other</span>
+                    </button>
+                  </div>
+                  <div class="modal-amount-box income-amount-box">
+                    <div class="modal-amount-label">Amount</div>
+                    <div class="modal-amount">₱0</div>
+                  </div>
+                  <div class="calc-grid income-calc-grid">
+                    <button type="button" class="calc-key" data-value="1">1</button>
+                    <button type="button" class="calc-key" data-value="2">2</button>
+                    <button type="button" class="calc-key" data-value="3">3</button>
+                    <button type="button" class="calc-key" data-value="4">4</button>
+                    <button type="button" class="calc-key" data-value="5">5</button>
+                    <button type="button" class="calc-key" data-value="6">6</button>
+                    <button type="button" class="calc-key" data-value="7">7</button>
+                    <button type="button" class="calc-key" data-value="8">8</button>
+                    <button type="button" class="calc-key" data-value="9">9</button>
+                    <button type="button" class="calc-key action" data-action="clear">C</button>
+                    <button type="button" class="calc-key" data-value="0">0</button>
+                    <button type="button" class="calc-key" data-value=".">.</button>
+                  </div>
+                  <button type="button" class="calc-key action modal-delete-btn income-delete-btn" data-action="clear">⌫ Delete</button>
+                  <label class="field-label modal-desc-label" for="incomeDescription">Description (Optional)</label>
+                  <input id="incomeDescription" class="modal-input income-description-input" type="text" placeholder="e.g., Monthly salary, Client project, etc." />
+                  <button class="modal-submit income-btn">Add Income</button>
+                </section>
+
+                <section id="goalModal" class="modal-panel hidden">
+                  <div class="section-header">
+                    <p class="small-label">Goal Category</p>
+                  </div>
+                  <div class="modal-grid goal-category-grid">
+                    <button type="button" class="modal-option-chip goal-category-chip active travel-chip" data-group="goal" data-value="Travel">
+                      <span class="goal-chip-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" role="presentation">
+                          <path d="M21 3 3 10l7 2 2 7 9-16Z" />
+                          <path d="m10 12 4 4" />
+                        </svg>
+                      </span>
+                      <span class="goal-chip-label">Travel</span>
+                    </button>
+                    <button type="button" class="modal-option-chip goal-category-chip gadget-chip" data-group="goal" data-value="Gadget">
+                      <span class="goal-chip-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" role="presentation">
+                          <path d="M8 6h8v12H8z" />
+                          <path d="M10 9h4M10 12h4M10 15h3" />
+                        </svg>
+                      </span>
+                      <span class="goal-chip-label">Gadget</span>
+                    </button>
+                    <button type="button" class="modal-option-chip goal-category-chip goal-education-chip" data-group="goal" data-value="Education">
+                      <span class="goal-chip-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" role="presentation">
+                          <path d="M5 7 12 4l7 3-7 3-7-3Z" />
+                          <path d="M7 9v5c0 1.7 2.2 3 5 3s5-1.3 5-3V9" />
+                        </svg>
+                      </span>
+                      <span class="goal-chip-label">Education</span>
+                    </button>
+                    <button type="button" class="modal-option-chip goal-category-chip housing-chip" data-group="goal" data-value="Housing">
+                      <span class="goal-chip-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" role="presentation">
+                          <path d="M5 11 12 5l7 6v8H5z" />
+                          <path d="M9 19v-5h6v5" />
+                        </svg>
+                      </span>
+                      <span class="goal-chip-label">Housing</span>
+                    </button>
+                    <button type="button" class="modal-option-chip goal-category-chip vehicle-chip" data-group="goal" data-value="Vehicle">
+                      <span class="goal-chip-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" role="presentation">
+                          <path d="M7 14h10l2-4-3-2H8L5 10l2 4Z" />
+                          <path d="M8 14l-1 3M16 14l1 3M9 17h6" />
+                        </svg>
+                      </span>
+                      <span class="goal-chip-label">Vehicle</span>
+                    </button>
+                    <button type="button" class="modal-option-chip goal-category-chip health-chip" data-group="goal" data-value="Health">
+                      <span class="goal-chip-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" role="presentation">
+                          <path d="M12 20s-6-3.8-6-9a3.5 3.5 0 0 1 6-2.3A3.5 3.5 0 0 1 18 11c0 5.2-6 9-6 9Z" />
+                        </svg>
+                      </span>
+                      <span class="goal-chip-label">Health</span>
+                    </button>
+                    <button type="button" class="modal-option-chip goal-category-chip gift-chip" data-group="goal" data-value="Gift">
+                      <span class="goal-chip-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" role="presentation">
+                          <path d="M5 9h14v10H5z" />
+                          <path d="M12 9v10M5 13h14M12 9s-3-1.5-3-4a2 2 0 0 1 3 0 2 2 0 0 1 3 0c0 2.5-3 4-3 4Z" />
+                        </svg>
+                      </span>
+                      <span class="goal-chip-label">Gift</span>
+                    </button>
+                    <button type="button" class="modal-option-chip goal-category-chip goal-other-chip" data-group="goal" data-value="Other">
+                      <span class="goal-chip-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" role="presentation">
+                          <circle cx="12" cy="12" r="6" />
+                          <circle cx="12" cy="12" r="2" />
+                        </svg>
+                      </span>
+                      <span class="goal-chip-label">Other</span>
+                    </button>
+                  </div>
+                  <label class="field-label modal-desc-label" for="goalName">Goal Name</label>
+                  <input id="goalName" class="modal-input" type="text" placeholder="e.g., Summer Vacation, New Laptop" />
+                  <label class="field-label modal-desc-label" for="goalAmountDisplay">Target Amount</label>
+                  <div id="goalAmountDisplay" class="modal-amount-box goal-amount-box">
+                    <div class="modal-amount-label">Target Amount</div>
+                    <div class="modal-amount">₱0</div>
+                  </div>
+                  <div class="calc-grid goal-calc-grid">
+                    <button type="button" class="calc-key" data-value="1">1</button>
+                    <button type="button" class="calc-key" data-value="2">2</button>
+                    <button type="button" class="calc-key" data-value="3">3</button>
+                    <button type="button" class="calc-key" data-value="4">4</button>
+                    <button type="button" class="calc-key" data-value="5">5</button>
+                    <button type="button" class="calc-key" data-value="6">6</button>
+                    <button type="button" class="calc-key" data-value="7">7</button>
+                    <button type="button" class="calc-key" data-value="8">8</button>
+                    <button type="button" class="calc-key" data-value="9">9</button>
+                    <button type="button" class="calc-key action" data-action="clear">C</button>
+                    <button type="button" class="calc-key" data-value="0">0</button>
+                    <button type="button" class="calc-key" data-value=".">.</button>
+                  </div>
+                  <button type="button" class="calc-key action modal-delete-btn goal-delete-btn" data-action="clear">⌫ Delete</button>
+                  <label class="field-label modal-desc-label" for="goalDate">Target Date</label>
+                  <input id="goalDate" class="modal-input" type="date" />
+                  <button class="modal-submit goal-btn">Create Goal</button>
+                </section>
+
+                <section id="goalFundsModal" class="modal-panel hidden">
+                  <div class="goal-modal-summary" id="goalFundsSummary"></div>
+                  <label class="field-label modal-desc-label" for="goalFundsAmountDisplay">Amount to Add</label>
+                  <div id="goalFundsAmountDisplay" class="modal-amount-box goal-funds-amount-box">
+                    <div class="modal-amount-label">Contribution</div>
+                    <div class="modal-amount">₱0</div>
+                  </div>
+                  <div class="calc-grid goal-calc-grid">
+                    <button type="button" class="calc-key" data-value="1">1</button>
+                    <button type="button" class="calc-key" data-value="2">2</button>
+                    <button type="button" class="calc-key" data-value="3">3</button>
+                    <button type="button" class="calc-key" data-value="4">4</button>
+                    <button type="button" class="calc-key" data-value="5">5</button>
+                    <button type="button" class="calc-key" data-value="6">6</button>
+                    <button type="button" class="calc-key" data-value="7">7</button>
+                    <button type="button" class="calc-key" data-value="8">8</button>
+                    <button type="button" class="calc-key" data-value="9">9</button>
+                    <button type="button" class="calc-key action" data-action="clear">C</button>
+                    <button type="button" class="calc-key" data-value="0">0</button>
+                    <button type="button" class="calc-key" data-value=".">.</button>
+                  </div>
+                  <button type="button" class="calc-key action modal-delete-btn goal-delete-btn" data-action="clear">⌫ Delete</button>
+                  <button class="modal-submit goal-btn">Save Funds</button>
+                </section>
+
+                <section id="goalDetailsModal" class="modal-panel hidden">
+                  <div id="goalDetailsContent" class="goal-details-content"></div>
+                  <button type="button" class="modal-secondary-action" id="goalDetailsDone">Done</button>
+                </section>
+
+                <section id="adviceActionModal" class="modal-panel hidden">
+                  <div id="adviceActionContent" class="advice-action-content"></div>
+                </section>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="goalsPage" class="page-section">
+          <section class="page-head">
+            <div>
+              <p class="brand-title">Savings Goals</p>
+              <p class="page-subtitle">Grow savings goals one hop at a time</p>
+            </div>
+          </section>
+
+          <section class="goals-summary panel-card">
+            <div class="section-header">
+              <div>
+                <p class="small-label">Total Saved</p>
+                <h2>$5,060</h2>
+              </div>
+              <div class="goal-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" role="presentation">
+                  <path d="M8 21h8M12 17v4M8 4h8v4a4 4 0 0 1-8 0V4Z" />
+                  <path d="M16 6h3a1 1 0 0 1 1 1v1a4 4 0 0 1-4 4h0" />
+                  <path d="M8 6H5a1 1 0 0 0-1 1v1a4 4 0 0 0 4 4h0" />
+                </svg>
+              </div>
+            </div>
+            <div class="goal-progress-row">
+              <div class="goal-progress-bar">
+                <div class="goal-progress-fill animate-fill" data-width="57%"></div>
+              </div>
+              <span class="goal-progress-value">57%</span>
+            </div>
+            <p class="goal-status-note">
+              <span class="goal-status-icon" aria-hidden="true">🎉</span>
+              $3,640 left to reach all your goals!
+            </p>
+          </section>
+
+          <section class="goal-list panel-card">
+            <article class="goal-card">
+              <div class="goal-card-title">
+                <div class="goal-main">
+                  <div class="goal-badge blue" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" role="presentation">
+                      <path d="M21 3 3 10l7 2 2 7 9-16Z" />
+                      <path d="m10 12 4 4" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="goal-title">Summer Vacation</p>
+                    <p class="goal-meta">Target: June 2026</p>
+                  </div>
+                </div>
+                <div class="goal-value goal-value-strong">$1450<br /><span>of $2000</span></div>
+              </div>
+              <div class="goal-stats-row">
+                <span>73% complete</span>
+                <span>$550 to go</span>
+              </div>
+              <div class="goal-progress-bar goal-progress-card">
+                <div class="goal-progress-fill blue animate-fill" data-width="73%"></div>
+              </div>
+              <div class="goal-actions-row">
+                <button class="goal-action-btn primary" type="button">Add Funds</button>
+                <button class="goal-action-btn secondary" type="button">Details</button>
+              </div>
+            </article>
+
+            <article class="goal-card">
+              <div class="goal-card-title">
+                <div class="goal-main">
+                  <div class="goal-badge purple" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" role="presentation">
+                      <path d="M13 2 5 13h6l-2 9 10-13h-6l2-7Z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="goal-title">New Laptop</p>
+                    <p class="goal-meta">Target: May 2026</p>
+                  </div>
+                </div>
+                <div class="goal-value goal-value-strong">$890<br /><span>of $1200</span></div>
+              </div>
+              <div class="goal-stats-row">
+                <span>74% complete</span>
+                <span>$310 to go</span>
+              </div>
+              <div class="goal-progress-bar goal-progress-card">
+                <div class="goal-progress-fill purple animate-fill" data-width="74%"></div>
+              </div>
+              <div class="goal-actions-row">
+                <button class="goal-action-btn primary purple-tone" type="button">Add Funds</button>
+                <button class="goal-action-btn secondary" type="button">Details</button>
+              </div>
+            </article>
+
+            <article class="goal-card">
+              <div class="goal-card-title">
+                <div class="goal-main">
+                  <div class="goal-badge green" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" role="presentation">
+                      <path d="M12 3c-3.5 2.1-6 5-6 8.8C6 16.4 8.7 20 12 21c3.3-1 6-4.6 6-9.2C18 8 15.5 5.1 12 3Z" />
+                      <path d="M9.5 12.5c1.3.2 2.3.1 3.3-.5 1-.6 1.7-1.6 2-3" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="goal-title">Emergency Fund</p>
+                    <p class="goal-meta">Target: Dec 2026</p>
+                  </div>
+                </div>
+                <div class="goal-value goal-value-strong">$2,240<br /><span>of $5,000</span></div>
+              </div>
+              <div class="goal-stats-row">
+                <span>45% complete</span>
+                <span>$2,760 to go</span>
+              </div>
+              <div class="goal-progress-bar goal-progress-card">
+                <div class="goal-progress-fill green animate-fill" data-width="45%"></div>
+              </div>
+              <div class="goal-actions-row">
+                <button class="goal-action-btn primary green-tone" type="button">Add Funds</button>
+                <button class="goal-action-btn secondary" type="button">Details</button>
+              </div>
+            </article>
+
+            <article class="goal-card">
+              <div class="goal-card-title">
+                <div class="goal-main">
+                  <div class="goal-badge yellow" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" role="presentation">
+                      <path d="M7 4h10v12H7z" />
+                      <path d="M9.5 8.5h5" />
+                      <path d="M9.5 11.5h5" />
+                      <path d="M9.5 14.5h3" />
+                      <path d="M9 20h6" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="goal-title">Course Certification</p>
+                    <p class="goal-meta">Target: May 2026</p>
+                  </div>
+                </div>
+                <div class="goal-value goal-value-strong">$350<br /><span>of $500</span></div>
+              </div>
+              <div class="goal-stats-row">
+                <span>70% complete</span>
+                <span>$150 to go</span>
+              </div>
+              <div class="goal-progress-bar goal-progress-card">
+                <div class="goal-progress-fill yellow animate-fill" data-width="70%"></div>
+              </div>
+              <div class="goal-actions-row">
+                <button class="goal-action-btn primary yellow-tone" type="button">Add Funds</button>
+                <button class="goal-action-btn secondary" type="button">Details</button>
+              </div>
+            </article>
+          </section>
+
+          <section class="achievements-card panel-card">
+            <div class="section-header">
+              <div>
+                <p class="small-label">🏆 Achievements</p>
+              </div>
+            </div>
+            <div class="achievement-list">
+              <div class="achievement-item hidden" data-achievement="firstSaved">
+                <div class="achievement-icon gold">⭐</div>
+                <p>First $100 Saved</p>
+              </div>
+              <div class="achievement-item hidden" data-achievement="sevenDayStreak">
+                <div class="achievement-icon purple">⚡</div>
+                <p>7-Day Streak</p>
+              </div>
+              <div class="achievement-item hidden" data-achievement="budgetMaster">
+                <div class="achievement-icon teal">🏆</div>
+                <p>Budget Master</p>
+              </div>
+              <div class="achievement-item hidden" data-achievement="goalCrusher">
+                <div class="achievement-icon gray">🎯</div>
+                <p>Goal Crusher</p>
+              </div>
+              <div class="achievement-item hidden" data-achievement="savingsPro">
+                <div class="achievement-icon gray">🎁</div>
+                <p>Savings Pro</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="tip-card panel-card status-empty">
+            <div class="tip-content">
+              <div class="tip-header">
+                <span class="tip-icon">⚡</span>
+                <div>
+                  <p class="small-label">Set up your account</p>
+                  <h2>Welcome</h2>
+                </div>
+              </div>
+              <p class="tip-text">Add your first income, expense, or savings goal so SpendWise can show a personal money status here.</p>
+            </div>
+          </section>
+        </section>
+
+        <section id="insightsPage" class="page-section">
+          <section class="page-head">
+            <div>
+              <p class="brand-title">Smart Insights</p>
+              <p class="page-subtitle">Cute insights that help your money grow</p>
+            </div>
+          </section>
+
+          <section class="insights-chart panel-card">
+            <div class="section-header">
+              <div>
+                <p class="small-label">Spending Trend</p>
+                <h2>Track income vs spending</h2>
+              </div>
+            </div>
+            <canvas id="insightsLineChart" width="1040" height="260" aria-label="Spending trend chart"></canvas>
+            <div class="chart-legend">
+              <span><span class="legend-dot pink"></span>Spending</span>
+              <span><span class="legend-dot green"></span>Income</span>
+            </div>
+          </section>
+
+          <section class="insights-highlights panel-card purple-panel">
+            <div class="forecast-header">
+              <div class="forecast-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" role="presentation">
+                  <path d="M6 15l4-4 3 3 5-6" />
+                  <path d="M14 8h4v4" />
+                </svg>
+              </div>
+              <div>
+                <p class="forecast-title">Next 3 Months Forecast</p>
+                <p class="forecast-subtitle">AI-powered predictions</p>
+              </div>
+            </div>
+
+            <article class="forecast-row">
+              <div class="forecast-top">
+                <span class="forecast-month">May</span>
+                <span class="forecast-confidence">85% confidence</span>
+              </div>
+              <p class="forecast-amount">$2450 <span>predicted spending</span></p>
+              <div class="forecast-progress">
+                <div class="forecast-progress-fill animate-fill" data-width="85%"></div>
+              </div>
+            </article>
+
+            <article class="forecast-row">
+              <div class="forecast-top">
+                <span class="forecast-month">Jun</span>
+                <span class="forecast-confidence">78% confidence</span>
+              </div>
+              <p class="forecast-amount">$2380 <span>predicted spending</span></p>
+              <div class="forecast-progress">
+                <div class="forecast-progress-fill animate-fill" data-width="78%"></div>
+              </div>
+            </article>
+
+            <article class="forecast-row">
+              <div class="forecast-top">
+                <span class="forecast-month">Jul</span>
+                <span class="forecast-confidence">72% confidence</span>
+              </div>
+              <p class="forecast-amount">$2520 <span>predicted spending</span></p>
+              <div class="forecast-progress">
+                <div class="forecast-progress-fill animate-fill" data-width="72%"></div>
+              </div>
+            </article>
+          </section>
+
+          <section class="advice-card panel-card" id="adviceCard">
+            <div class="advice-row positive">
+              <div class="advice-icon amber" aria-hidden="true">!</div>
+              <div class="advice-content">
+                <p class="advice-title">High spending alert</p>
+                <p class="advice-text">You spent 15% more on dining out this month compared to your average.</p>
+                <button class="advice-chip amber" type="button">Set a dining budget</button>
+              </div>
+            </div>
+            <div class="advice-row green">
+              <div class="advice-icon green" aria-hidden="true">✓</div>
+              <div class="advice-content">
+                <p class="advice-title">Great job on transport!</p>
+                <p class="advice-text">You saved $45 on transportation by using public transit more often.</p>
+                <button class="advice-chip green" type="button">Keep it up</button>
+              </div>
+            </div>
+            <div class="advice-row blue">
+              <div class="advice-icon purple" aria-hidden="true">◔</div>
+              <div class="advice-content">
+                <p class="advice-title">Savings opportunity</p>
+                <p class="advice-text">Based on your income, you could save an extra $200/month by reducing entertainment expenses by 20%.</p>
+                <button class="advice-chip purple" type="button">Create a plan</button>
+              </div>
+            </div>
+            <div class="advice-row muted">
+              <div class="advice-icon blue" aria-hidden="true">✦</div>
+              <div class="advice-content">
+                <p class="advice-title">Predicted surplus</p>
+                <p class="advice-text">Our AI predicts you'll have $150 extra next month. Consider putting it towards your laptop fund!</p>
+                <button class="advice-chip blue" type="button">Auto-save</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="category-compare panel-card">
+            <h2 class="compare-title">Monthly Category Comparison</h2>
+            <canvas id="categoryChart" width="1040" height="220" aria-label="Category comparison chart"></canvas>
+            <div class="category-legend">
+              <span><span class="legend-dot current"></span>This Month</span>
+              <span><span class="legend-dot previous"></span>Last Month</span>
+            </div>
+          </section>
+
+          <section class="tip-card panel-card pro-tip-card">
+            <div class="tip-content pro-tip-content">
+              <div class="pro-tip-head">
+                <span class="pro-tip-star" aria-hidden="true">✧</span>
+                <h2>Pro Tip</h2>
+              </div>
+              <p class="tip-text" id="smartTipText">💡 Students who track expenses daily save 23% more than those who don't. Keep up your daily tracking streak to maximize your savings!</p>
+            </div>
+          </section>
+        </section>
+      </main>
+
+      <nav class="bottom-nav">
+        <button class="nav-action active" data-page="homePage">🏠<span>Home</span></button>
+        <button class="nav-action" data-page="expensesPage">💸<span>Expenses</span></button>
+        <button class="nav-action add" data-page="addPage">✚<span>Add</span></button>
+        <button class="nav-action" data-page="goalsPage">🎯<span>Goals</span></button>
+        <button class="nav-action" data-page="insightsPage">📊<span>Insights</span></button>
+      </nav>
+    </div>
+
+    <div class="assistant-float-container" id="assistantFloat">
+      <button class="assistant-float-button" id="assistantToggleBtn" aria-expanded="false" type="button" aria-label="Open AI assistant">
+        <span class="assistant-float-icon" aria-hidden="true">💬</span>
+      </button>
+      <div class="assistant-chat hidden" id="assistantChat">
+        <div class="assistant-messages" id="assistantMessages">
+          <div class="assistant-message assistant-message-ai">Hello! Ask me anything about SpendWise in any language. Tap one of the quick questions below if you want a fast answer.</div>
+        </div>
+        <div class="assistant-suggestions" id="assistantSuggestions"></div>
+        <form class="assistant-form" id="assistantForm">
+          <input id="assistantInput" type="text" placeholder="Type your question…" aria-label="Ask AI assistant" required />
+          <button class="assistant-send-btn" type="submit">Send</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="tutorial-overlay hidden" id="tutorialOverlay">
+      <div class="tutorial-panel" role="dialog" aria-modal="true" aria-labelledby="tutorialStepTitle">
+        <div class="tutorial-header">
+          <div>
+            <span class="tutorial-badge" id="tutorialStepKicker">Guided setup</span>
+            <h2 id="tutorialStepTitle">Welcome to SpendWise</h2>
+          </div>
+          <p class="tutorial-step-count" id="tutorialStepCount">Step 1 of 5</p>
+        </div>
+        <div class="tutorial-progress" aria-hidden="true">
+          <span class="tutorial-progress-fill" id="tutorialProgressFill"></span>
+        </div>
+        <div class="tutorial-body">
+          <div class="tutorial-visual" id="tutorialStepIcon" aria-hidden="true">01</div>
+          <div class="tutorial-copy">
+            <p id="tutorialStepText">This quick walkthrough shows you how to use SpendWise, track expenses, manage goals, and access your insights.</p>
+            <div class="tutorial-dots" id="tutorialDots" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="tutorial-actions">
+          <button type="button" class="tutorial-skip-btn" id="tutorialSkipBtn">Skip Tutorial</button>
+          <div class="tutorial-nav">
+            <button type="button" class="tutorial-back-btn hidden" id="tutorialBackBtn">Back</button>
+            <button type="button" class="tutorial-next-btn" id="tutorialNextBtn">Continue</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
